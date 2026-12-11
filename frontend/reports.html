@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports — Transport Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Transport System</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="drivers.html">Drivers</a>
+      <a href="trips.html">Trips</a>
+      <a href="maintenance.html">Maintenance</a>
+      <a class="active" href="reports.html">Reports</a>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <strong>Fleet Reports</strong>
+        <div style="display:flex;gap:8px;" class="no-print">
+          <button class="btn" onclick="exportCsv()">Export CSV</button>
+          <button class="btn btn-outline" onclick="window.print()">Print Report</button>
+        </div>
+      </header>
+      <main class="content">
+        <div class="grid-cards" id="rep-summary"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Vehicle ID</th><th>Name</th><th>Registration</th><th>Type</th><th>Status</th><th>Rate/km</th></tr></thead>
+            <tbody id="rep-vehicles"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    let reportData = null;
+    (async () => {
+      reportData = await TMS.request('/api/reports');
+      const s = reportData.summary;
+      document.getElementById('rep-summary').innerHTML = [
+        ['Total Vehicles', s.totalVehicles],
+        ['Available', s.availableVehicles],
+        ['Under Maintenance', s.vehiclesUnderMaintenance],
+        ['Drivers', s.totalDrivers],
+        ['Trips', s.totalTrips],
+        ['Maintenance Cost', 'PKR ' + s.totalMaintenanceCost.toFixed(2)],
+      ].map(([k, v]) => `<div class="card"><div style="font-size:12px;color:#64748b;">${k}</div><div class="card-val">${v}</div></div>`).join('');
+      document.getElementById('rep-vehicles').innerHTML = reportData.vehicles.map(v => `
+        <tr><td class="mono">#${TMS.esc(v.vehicleId)}</td><td>${TMS.esc(v.vehicleName)}</td><td class="mono">${TMS.esc(v.registrationNumber)}</td><td>${TMS.esc(v.vehicleType)}</td><td>${TMS.esc(v.status)}</td><td class="mono">PKR ${Number(v.ratePerKm).toFixed(2)}</td></tr>
+      `).join('');
+    })();
+    function exportCsv() {
+      if (!reportData) return;
+      const rows = [['ID', 'Name', 'Registration', 'Type', 'Status', 'RatePerKm'], ...reportData.vehicles.map(v => [v.vehicleId, v.vehicleName, v.registrationNumber, v.vehicleType, v.status, v.ratePerKm])];
+      const csv = rows.map(r => r.join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'transport_report.csv';
+      a.click();
+    }
+  </script>
+</body>
+</html>

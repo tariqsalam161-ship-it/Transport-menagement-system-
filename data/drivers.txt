@@ -1,0 +1,6 @@
+2001|Marcus Reid|+1 (555) 234-8910|DL-884210-NY|2028-06-15|410 Mercer Ave, Newark, NJ|LEA 101 (4 wheeler)
+2002|Sophia Chen|+1 (555) 398-4421|CDL-992104-CA|2027-01-04|782 Harbor Blvd, Oakland, CA|BAA 234 (6 wheeler)
+2003|David Kowalski|+1 (555) 612-7745|CDL-771290-IL|2028-11-30|1540 West Loop, Chicago, IL|FSD 309 (10 wheeler)
+2004|Nadia Patel|+1 (555) 745-1902|DL-556019-TX|2027-09-22|908 Congress Ave, Austin, TX|ISB 104 (4 wheeler)
+2005|Tariq Al-Mansoor|+1 (555) 890-3318|CDL-643812-WA|2028-04-12|220 Pine St, Seattle, WA|PES 205 (6 wheeler)
+2006|Carlos Mendoza|+1 (555) 471-6629|CDL-318940-AZ|2026-12-28|615 Camelback Rd, Phoenix, AZ|MLT 306 (14 wheeler)

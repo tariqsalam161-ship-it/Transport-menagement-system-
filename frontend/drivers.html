@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drivers — Transport Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Transport System</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a class="active" href="drivers.html">Drivers</a>
+      <a href="trips.html">Trips</a>
+      <a href="maintenance.html">Maintenance</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <strong>Driver Management</strong>
+        <button class="btn btn-outline" onclick="TMS.logout()">Logout</button>
+      </header>
+      <main class="content">
+        <div id="drv-msg" style="display:none;"></div>
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="margin-top:0;">Add Driver</h3>
+          <form id="drv-form" class="form-grid">
+            <input id="d-name" placeholder="Full Name" required />
+            <input id="d-phone" placeholder="Phone Number" required />
+            <input id="d-lic" placeholder="License Number" required />
+            <input id="d-exp" type="date" value="2028-01-01" />
+            <input id="d-addr" placeholder="Address" />
+            <input id="d-veh" placeholder="Assigned Vehicle" value="Unassigned" />
+            <button type="submit" class="btn">Save Driver</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Full Name</th><th>Phone</th><th>License</th><th>Expiry</th><th>Assigned Vehicle</th><th>Action</th></tr></thead>
+            <tbody id="drv-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    async function load() {
+      const list = await TMS.request('/api/drivers');
+      document.getElementById('drv-body').innerHTML = list.map(d => `
+        <tr>
+          <td class="mono">#${TMS.esc(d.driverId)}</td>
+          <td>${TMS.esc(d.fullName)}</td>
+          <td class="mono">${TMS.esc(d.phoneNumber)}</td>
+          <td class="mono">${TMS.esc(d.licenseNumber)}</td>
+          <td class="mono">${TMS.esc(d.licenseExpiryDate)}</td>
+          <td>${TMS.esc(d.assignedVehicle)}</td>
+          <td><button class="btn btn-outline" onclick="del(${Number(d.driverId)})">Delete</button></td>
+        </tr>`).join('');
+    }
+    async function del(id) {
+      await TMS.request('/api/drivers/' + id, { method: 'DELETE' });
+      TMS.showMessage('drv-msg', 'Driver deleted.');
+      load();
+    }
+    document.getElementById('drv-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await TMS.request('/api/drivers', {
+          method: 'POST',
+          body: JSON.stringify({
+            fullName: document.getElementById('d-name').value,
+            phoneNumber: document.getElementById('d-phone').value,
+            licenseNumber: document.getElementById('d-lic').value,
+            licenseExpiryDate: document.getElementById('d-exp').value,
+            address: document.getElementById('d-addr').value,
+            assignedVehicle: document.getElementById('d-veh').value,
+          }),
+        });
+        TMS.showMessage('drv-msg', 'Driver added.');
+        e.target.reset();
+        load();
+      } catch (err) {
+        TMS.showMessage('drv-msg', err.message, true);
+      }
+    });
+    load();
+  </script>
+</body>
+</html>

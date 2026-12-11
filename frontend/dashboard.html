@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Transport Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Transport System</div>
+      <a class="active" href="dashboard.html">Dashboard</a>
+      <a href="vehicles.html">Vehicles</a>
+      <a href="drivers.html">Drivers</a>
+      <a href="trips.html">Trips</a>
+      <a href="maintenance.html">Maintenance</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <strong>Fleet Operations Dashboard</strong>
+        <button class="btn btn-outline" onclick="TMS.logout()">Logout</button>
+      </header>
+      <main class="content">
+        <div class="grid-cards" id="stats-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Trip ID</th><th>Vehicle</th><th>Driver</th><th>Route</th><th>Distance</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recent-trips"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    (async () => {
+      try {
+        const d = await TMS.request('/api/dashboard');
+        const s = d.stats;
+        const cards = [
+          ['Total Vehicles', s.totalVehicles],
+          ['Available Vehicles', s.availableVehicles],
+          ['Vehicles In Use', s.vehiclesInUse],
+          ['Total Drivers', s.totalDrivers],
+          ['Maintenance Records', s.totalMaintenance],
+          ['Total Trips', s.totalTrips],
+        ];
+        document.getElementById('stats-grid').innerHTML = cards.map(
+          ([label, val]) => `<div class="card"><div style="font-size:12px;color:#64748b;">${label}</div><div class="card-val">${val}</div></div>`
+        ).join('');
+        document.getElementById('recent-trips').innerHTML = d.recentTrips.map(
+          (t) => `<tr><td class="mono">#${TMS.esc(t.tripId)}</td><td>${TMS.esc(t.vehicle)}</td><td>${TMS.esc(t.driver)}</td><td>${TMS.esc(t.startLocation)} → ${TMS.esc(t.destination)}</td><td class="mono">${TMS.esc(t.distance)} km</td><td>${TMS.esc(t.status)}</td></tr>`
+        ).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>

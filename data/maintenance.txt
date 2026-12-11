@@ -1,0 +1,5 @@
+4001|BAA 234 (6 wheeler)|Preventive Inspection|2026-09-10|60,000 km brake pad inspection, air suspension calibration, and fluid top-off|640.00|2027-03-10
+4002|KHI 303 (18 wheeler)|Tire & Axle Service|2026-10-02|Replaced rear dual drive tires and completed laser axle alignment|1850.00|2027-04-02
+4003|LEA 101 (4 wheeler)|Battery & Diagnostics|2026-10-21|Hybrid battery thermal check, cabin HEPA filter, and firmware update|290.00|2027-04-21
+4004|MLT 306 (14 wheeler)|Refrigeration Unit Overhaul|2026-12-03|Compressor seal replacement and evaporator coil cleaning for cold trailer|2450.00|2027-06-03
+4005|RWP 208 (6 wheeler)|Transmission Service|2026-12-06|Automatic transmission flush, solenoid valve replacement, and road test|1920.00|2027-06-06

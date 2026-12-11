@@ -1,0 +1,9 @@
+1001|Car|LEA 101 (4 wheeler)|Volvo S90 Recharge|LEA-101|Midnight Navy|2025|Hybrid|5|Marcus Reid|In Use|2025-01-18|Executive Sedan
+1002|Bus|BAA 234 (6 wheeler)|Mercedes Tourismo|BAA-234|Arctic White|2024|Diesel|52|Sophia Chen|In Use|2024-04-10|Intercity Coach
+1003|Truck|KHI 303 (18 wheeler)|Freightliner Cascadia|KHI-303|Steel Silver|2024|Diesel|2|David Kowalski|Available|2024-06-22|22.5
+1004|Car|ISB 104 (4 wheeler)|Polestar 2 Fleet|ISB-104|Slate Gray|2026|Electric|5|Nadia Patel|Available|2026-02-05|Electric Hatchback
+1005|Bus|PES 205 (6 wheeler)|BYD K9M Electric|PES-205|Royal Indigo|2025|Electric|40|Tariq Al-Mansoor|Available|2025-03-14|Urban Electric Shuttle
+1006|Truck|MLT 306 (14 wheeler)|Volvo FH16 Aero|MLT-306|Pearl White|2023|Diesel|2|Carlos Mendoza|Under Maintenance|2023-09-11|26.0
+1007|Car|LHR 107 (4 wheeler)|Ford Explorer Hybrid|LHR-107|Graphite Black|2025|Hybrid|7|Unassigned|Available|2025-05-09|Fleet SUV
+1008|Bus|RWP 208 (6 wheeler)|Scania Touring HD|RWP-208|Ocean Blue|2023|Diesel|48|Sophia Chen|Under Maintenance|2023-11-20|Regional Express
+1009|Truck|FSD 309 (10 wheeler)|Kenworth T680|FSD-309|Burnt Orange|2025|Diesel|2|David Kowalski|In Use|2025-08-03|20.0

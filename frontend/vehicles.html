@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicles — Transport Management System</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Transport System</div>
+      <a href="dashboard.html">Dashboard</a>
+      <a class="active" href="vehicles.html">Vehicles</a>
+      <a href="drivers.html">Drivers</a>
+      <a href="trips.html">Trips</a>
+      <a href="maintenance.html">Maintenance</a>
+      <a href="reports.html">Reports</a>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <strong>Vehicle Management</strong>
+        <button class="btn btn-outline" onclick="TMS.logout()">Logout</button>
+      </header>
+      <main class="content">
+        <div id="veh-msg" style="display:none;"></div>
+        <div class="card" style="margin-bottom:20px;">
+          <h3 style="margin-top:0;">Add Vehicle</h3>
+          <form id="veh-form" class="form-grid">
+            <select id="v-type"><option>Car</option><option>Bus</option><option>Truck</option></select>
+            <input id="v-name" placeholder="Vehicle Name" required />
+            <input id="v-model" placeholder="Model" required />
+            <input id="v-reg" placeholder="Registration Number" required />
+            <input id="v-color" placeholder="Color" value="White" />
+            <input id="v-year" type="number" value="2026" required />
+            <select id="v-fuel"><option>Diesel</option><option>Electric</option><option>Hybrid</option><option>Gasoline</option></select>
+            <input id="v-cap" type="number" value="5" required />
+            <input id="v-driver" placeholder="Driver Name" value="Unassigned" />
+            <select id="v-status"><option>Available</option><option>In Use</option><option>Under Maintenance</option></select>
+            <input id="v-date" type="date" value="2026-12-10" />
+            <button type="submit" class="btn">Save Vehicle</button>
+          </form>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Name</th><th>Reg #</th><th>Type</th><th>Driver</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="veh-body"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    async function load() {
+      const list = await TMS.request('/api/vehicles');
+      document.getElementById('veh-body').innerHTML = list.map(v => `
+        <tr>
+          <td class="mono">#${TMS.esc(v.vehicleId)}</td>
+          <td>${TMS.esc(v.vehicleName)} (${TMS.esc(v.vehicleModel)})</td>
+          <td class="mono">${TMS.esc(v.registrationNumber)}</td>
+          <td>${TMS.esc(v.vehicleType)}</td>
+          <td>${TMS.esc(v.driverName)}</td>
+          <td>${TMS.esc(v.status)}</td>
+          <td><button class="btn btn-outline" onclick="del(${Number(v.vehicleId)})">Delete</button></td>
+        </tr>`).join('');
+    }
+    async function del(id) {
+      await TMS.request('/api/vehicles/' + id, { method: 'DELETE' });
+      TMS.showMessage('veh-msg', 'Vehicle deleted.');
+      load();
+    }
+    document.getElementById('veh-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await TMS.request('/api/vehicles', {
+          method: 'POST',
+          body: JSON.stringify({
+            vehicleType: document.getElementById('v-type').value,
+            vehicleName: document.getElementById('v-name').value,
+            vehicleModel: document.getElementById('v-model').value,
+            registrationNumber: document.getElementById('v-reg').value,
+            color: document.getElementById('v-color').value,
+            manufacturingYear: Number(document.getElementById('v-year').value),
+            fuelType: document.getElementById('v-fuel').value,
+            seatingCapacity: Number(document.getElementById('v-cap').value),
+            driverName: document.getElementById('v-driver').value,
+            status: document.getElementById('v-status').value,
+            purchaseDate: document.getElementById('v-date').value,
+          }),
+        });
+        TMS.showMessage('veh-msg', 'Vehicle added to C++ backend.');
+        e.target.reset();
+        load();
+      } catch (err) {
+        TMS.showMessage('veh-msg', err.message, true);
+      }
+    });
+    load();
+  </script>
+</body>
+</html>

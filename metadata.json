@@ -1,0 +1,6 @@
+{
+  "name": "Transport Management System",
+  "description": "Commercial Transport Management System with a C++ OOP backend, persistent file storage, fleet analytics, driver & trip dispatch, maintenance tracking, and printable reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
